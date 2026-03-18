@@ -234,7 +234,7 @@
 
         <!-- Vista de Invitado -->
         <div id="guestView" style="display: none;">
-            <h1>🎂 ¡Feliz 15!</h1>
+            <h1>🎂 !te invito a mis 15 Sara!</h1>
             <p class="subtitle">¡Confirma tu asistencia!</p>
             
             <button class="btn" id="confirmBtn">✅ Confirmar Asistencia</button>
@@ -284,11 +284,46 @@
         // CONTRASEÑA ADMIN
         const ADMIN_PASSWORD = "Sara2026";
         
-        // Almacenamiento local
-        let confirmedGuests = JSON.parse(localStorage.getItem('confirmedGuests')) || [];
-        let specialDiets = JSON.parse(localStorage.getItem('specialDiets')) || [];
-        let currentGuest = null;
+        <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
 
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC7DN_UnzpCnkWZxmgHDsXBTefx0DOZ-Pc",
+  authDomain: "cumple-de-sara.firebaseapp.com",
+  databaseURL: "https://cumple-de-sara-default-rtdb.firebaseio.com",
+  projectId: "cumple-de-sara",
+  storageBucket: "cumple-de-sara.firebasestorage.app",
+  messagingSenderId: "552258745730",
+  appId: "1:552258745730:web:e9fe5ec73e1dbf7bcb4b9b"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+    };
+
+    // Inicializar Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const ADMIN_PASSWORD = "Sara2026";
+    const guestsRef = db.ref('confirmedGuests');
+    const dietsRef = db.ref('specialDiets');
+    const bgRef = db.ref('backgroundUrl');
+    
+    let currentGuest = null;
+    let currentBg = '';
+
+    // 🔥 Sincronización en tiempo real
+    guestsRef.on('value', updateAdminLists);
+    dietsRef.on('value', updateAdminLists);
+    bgRef.on('value', (snapshot) => {
+        currentBg = snapshot.val() || '';
+        if (currentBg) document.body.style.backgroundImage = `url(${currentBg})`;
+    });
+
+</script>
         // Pantalla de bienvenida
         function backToWelcome() {
             document.getElementById('welcomeScreen').style.display = 'block';
